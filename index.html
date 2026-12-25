@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Openings: jobs and internships by role</title>
+<meta name="claude:search" content="A job and internship finder with roles including AI, VLSI, drone and robotics. Search companies, save favourites, see skills per role and AI-era pay figures, then open official careers sites.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f1fa;--card:#fff;--ink:#1d1a3a;--mute:#5d5a7d;--line:#dedbf0;--acc:#5b46d6;--on:#fff;--glow:#14a8a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#13112b;--card:#1d1a3d;--ink:#efedff;--mute:#b0acd4;--line:#35305f;--acc:#b4a4ff;--on:#13112b;--glow:#6fe0d2}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#13112b;--card:#1d1a3d;--ink:#efedff;--mute:#b0acd4;--line:#35305f;--acc:#b4a4ff;--on:#13112b;--glow:#6fe0d2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Sora,system-ui,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b1747,#3d2c85 60%,#17676f);color:#fff;padding:60px max(20px,calc(50% - 530px)) 40px}
+header>*:not(.orb){position:relative;z-index:1}
+.orb{position:absolute;right:8%;top:40px;width:220px;height:220px;transform-style:preserve-3d;animation:spin 22s linear infinite;opacity:.5}
+.orb i{position:absolute;inset:0;border:1.5px solid #8ff0e2;border-radius:50%}.orb i:nth-child(2){transform:rotateY(60deg)}.orb i:nth-child(3){transform:rotateY(120deg)}.orb i:nth-child(4){transform:rotateX(90deg)}
+@keyframes spin{from{transform:perspective(800px) rotateX(-20deg) rotateY(0)}to{transform:perspective(800px) rotateX(-20deg) rotateY(360deg)}}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.2}h1{font-size:clamp(2rem,5.5vw,3.4rem);max-width:15ch}h3{font-size:1.1rem}
+p{margin:8px 0;color:var(--mute)}header p{color:#d9d5ff;max-width:56ch}
+input,select,button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+button{cursor:pointer;transition:.3s}button:hover{border-color:var(--glow)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.tools input{flex:1 1 240px}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:28px;max-width:1100px;margin:auto;padding:28px 20px}
+nav{display:flex;flex-direction:column;gap:3px;align-self:start}
+nav button{text-align:left;background:none;border-color:transparent}
+button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+main{min-width:0}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel{margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:16px}
+.card{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out,box-shadow .35s,border-color .35s}
+.card:hover{border-color:var(--glow);box-shadow:0 22px 40px -24px var(--acc)}
+@keyframes rise{from{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(24px)}}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.top button{padding:0 9px;background:none}
+a{color:var(--acc);font-weight:600;display:inline-block;margin:4px 16px 0 0;text-underline-offset:4px}
+ .intern{display:block;width:max-content;margin-top:12px;padding:8px 18px;border-radius:12px;background:var(--acc);color:var(--on);text-decoration:none}
+table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-top:1px solid var(--line);vertical-align:top}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;border-color:var(--line)}.orb{right:-60px;opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h1>Find your next role at the source</h1>
+<p>Jobs and internships in software, AI, chips, drones and robotics. This is a directory, not a live feed: check each company’s site for openings and last dates.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search a job name or company" aria-label="Search a job name or company">
+<select id="size" aria-label="Company group"><option value="">All companies</option><option value="top">Top companies</option><option value="other">Other companies</option><option value="gov">Government and PSU</option></select>
+<button id="saved" aria-pressed="false">Saved companies</button>
+<button id="theme">Light / dark</button>
+</div>
+</header>
+<div class="wrap">
+<nav id="nav" aria-label="Job roles"></nav>
+<main>
+<details class="panel"><summary>Which AI-era jobs pay the most in India?</summary>
+<table>
+<tr><td>Highest ceiling</td><td>AI research scientist, AI architect and director of AI. These need years of experience, often research or advanced degrees.</td></tr>
+<tr><td>ML / AI engineer</td><td>Median total pay about ₹28.8 lakh; top 10% above ₹74.5 lakh (Levels.fyi, October 2026, via Masai).</td></tr>
+<tr><td>Freshers</td><td>Expect far less. Computer vision engineers at 0–5 years: about ₹11–12.2 lakh (AmbitionBox, via hiteshmotwani.com).</td></tr>
+</table><p>Self-reported figures; pay varies widely by company, city and skill.</p></details>
+<div class="panel" id="skills" hidden></div>
+<h2 id="head"></h2><div id="grid"></div>
+<p>More internships: <a target="_blank" rel="noopener" href="https://internshala.com">Internshala</a><a target="_blank" rel="noopener" href="https://internship.aicte-india.org">AICTE portal</a><a target="_blank" rel="noopener" href="https://www.ncs.gov.in">National Career Service</a></p>
+<p>Never pay a fee to apply for a job or internship.</p>
+</main>
+</div>
+<script>
+const R={sw:["Software developer","Data structures, Git, one language well, SQL"],ai:["AI / ML engineer","Python, maths, PyTorch, deploying a model"],gen:["GenAI / LLM engineer","Python, APIs, retrieval (RAG), evaluation"],res:["AI research scientist","Strong maths, deep learning, reading and writing papers"],cv:["Computer vision engineer","Python or C++, OpenCV, deep learning"],data:["Data analyst","SQL, Excel, Python, dashboards"],drone:["Drone engineer","Flight controllers (PX4 / ArduPilot), control systems, sensors, CAD"],robo:["Robotics engineer","ROS 2, C++, Python, kinematics, motor control"],vlsi:["VLSI design engineer","Digital design, Verilog / SystemVerilog, timing analysis"],emb:["Embedded engineer","C, microcontrollers, RTOS, I2C / SPI / UART"],elec:["Electronics engineer","Analog and digital circuits, PCB design"],net:["Network engineer","TCP/IP, routing, switching, Linux"],cyber:["Cybersecurity analyst","Networking, Linux, web security basics"],cloud:["Cloud / DevOps engineer","Linux, Docker, CI/CD, one cloud"]};
+const C=`Google|top|sw ai gen res data cloud cyber|google.com/about/careers/applications/
+Microsoft|top|sw ai gen res data cloud cyber|careers.microsoft.com
+Amazon|top|sw ai gen data robo cloud|amazon.jobs
+Qualcomm|top|vlsi emb sw ai cv|qualcomm.com/company/careers
+Intel|top|vlsi emb ai|jobs.intel.com
+NVIDIA|top|vlsi ai gen res cv robo sw|nvidia.com/en-in/about-nvidia/careers/
+AMD|top|vlsi emb sw|careers.amd.com
+Texas Instruments|top|vlsi emb elec|careers.ti.com
+Samsung India|top|vlsi emb elec sw ai cv|samsung.com/in/about-us/careers/
+Cisco|top|net sw cyber cloud|careers.cisco.com
+TCS|other|sw data net cyber cloud robo|tcs.com/careers
+Infosys|other|sw data ai gen cloud cyber|infosys.com/careers
+Wipro|other|sw net vlsi emb cloud cyber|careers.wipro.com
+HCLTech|other|sw net vlsi emb cloud|hcltech.com/careers
+Tata Elxsi|other|emb vlsi sw robo cv|tataelxsi.com/careers
+Bosch India|other|emb elec sw robo ai|bosch.in/careers/
+Zoho|other|sw data ai|zoho.com/careers/
+ideaForge|other|drone emb elec cv|ideaforgetech.com
+Garuda Aerospace|other|drone elec|garudaaerospace.com
+Asteria Aerospace|other|drone emb cv sw|asteria.co.in
+Addverb|other|robo emb sw cv|addverb.com
+GreyOrange|other|robo sw ai|greyorange.com
+ISRO|gov|elec emb sw|www.isro.gov.in/Careers.html
+DRDO|gov|elec emb vlsi ai drone robo|www.drdo.gov.in
+HAL|gov|elec emb drone|hal-india.co.in
+BEL|gov|elec emb sw drone|bel-india.in`.split("\n").map(x=>x.split("|"));
+const $=i=>document.getElementById(i),G={top:"Top company",other:"Company",gov:"Government / PSU"};
+let role="",only=false,saved=[];
+try{saved=JSON.parse(localStorage.getItem("saved"))||[]}catch(e){}
+function el(t,x){const e=document.createElement(t);if(x)e.textContent=x;return e}
+function link(u,t){const a=el("a",t);a.href=u;a.target="_blank";a.rel="noopener";return a}
+const find=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+const E=encodeURIComponent;
+const official={
+Google:t=>"https://www.google.com/about/careers/applications/jobs/results/?location=India&q="+E(t),
+Amazon:t=>"https://www.amazon.jobs/en/search?loc_query=India&base_query="+E(t),
+Microsoft:t=>"https://jobs.careers.microsoft.com/global/en/search?lc=India&q="+E(t),
+Qualcomm:t=>"https://careers.qualcomm.com/careers?location=India&query="+E(t),
+Intel:t=>"https://intel.wd1.myworkdayjobs.com/External?q="+E(t),
+NVIDIA:t=>"https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q="+E(t),
+AMD:t=>"https://careers.amd.com/careers-home/jobs?keywords="+E(t),
+"Texas Instruments":t=>"https://careers.ti.com/en/sites/CX/jobs?keyword="+E(t),
+Cisco:t=>"https://careers.cisco.com/global/en/search-results?keywords="+E(t),
+ISRO:()=>"https://www.isro.gov.in/Careers.html"};
+function openings(name,g,role,intern){
+const t=role.replace("AI / ML","machine learning").replace("Cloud / DevOps","DevOps")+(intern?" intern":"");
+const out=[];
+if(official[name])out.push(link(official[name](t),name==="ISRO"?"Official notifications":"Openings on "+name+" site"));
+if(g==="gov")out.push(link(find(name+" "+(intern?"internship":"recruitment")+" notification 2027"),"Search notifications"));
+else out.push(link("https://www.linkedin.com/jobs/search/?location=India"+(intern?"&f_JT=I":"")+"&keywords="+E(name+" "+t),"Openings on LinkedIn"));
+return out}
+function internButton(name,g,role){
+const a=openings(name,g,role,true);
+const b=g==="gov"?a[a.length-1]:a[0];
+b.textContent="Internships";b.className="intern";return b}
+function draw(){
+const q=$("q").value.trim().toLowerCase(),size=$("size").value;
+$("nav").replaceChildren(...[["",["All roles"]],...Object.entries(R)].map(([k,v])=>{const b=el("button",v[0]);b.setAttribute("aria-pressed",k===role);b.onclick=()=>{role=k;$("q").value="";draw()};return b}));
+$("skills").hidden=!role;
+if(role)$("skills").replaceChildren(el("h3","Skills to build: "+R[role][0]),el("p",R[role][1]),link(find(R[role][0]+" roadmap"),"Find a learning roadmap"));
+const cards=[];
+for(const [name,g,rs,url] of C){
+if((size&&size!==g)||(only&&!saved.includes(name)))continue;
+let m=rs.split(" ").filter(r=>!role||r===role);
+if(q&&!name.toLowerCase().includes(q))m=m.filter(r=>R[r][0].toLowerCase().includes(q));
+if(!m.length)continue;
+const c=el("div"),top=el("div"),s=el("button",saved.includes(name)?"★":"☆");
+c.className="card";c.style.animationDelay=cards.length*30+"ms";top.className="top";
+s.setAttribute("aria-label","Save "+name);s.setAttribute("aria-pressed",saved.includes(name));
+s.onclick=()=>{saved=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name];try{localStorage.setItem("saved",JSON.stringify(saved))}catch(e){}draw()};
+top.append(el("h3",name),s);
+const roles=role||q?m.map(r=>R[r][0]):m.slice(0,3).map(r=>R[r][0]);
+c.append(top,el("p",G[g]+": "+roles.join(", ")+(m.length>roles.length?" and "+(m.length-roles.length)+" more":"")),...openings(name,g,R[m[0]][0],false),internButton(name,g,R[m[0]][0]));
+cards.push(c)}
+$("head").textContent=(role?R[role][0]:"All roles")+": "+cards.length+" companies";
+if(!cards.length)cards.push(el("p",only?"No saved companies match. Tap ☆ on a company to save it.":"No company matches. Try a shorter job name."));
+$("grid").replaceChildren(...cards)}
+["q","size"].forEach(i=>$(i).addEventListener("input",draw));
+$("saved").onclick=()=>{only=!only;$("saved").setAttribute("aria-pressed",only);draw()};
+$("theme").onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+$("grid").addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
+$("grid").addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
+draw();
+</script>
+</body>
+</html>
