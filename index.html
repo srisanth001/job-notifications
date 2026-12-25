@@ -117,17 +117,19 @@ AMD:t=>"https://careers.amd.com/careers-home/jobs?keywords="+E(t),
 "Texas Instruments":t=>"https://careers.ti.com/en/sites/CX/jobs?keyword="+E(t),
 Cisco:t=>"https://careers.cisco.com/global/en/search-results?keywords="+E(t),
 ISRO:()=>"https://www.isro.gov.in/Careers.html"};
-function openings(name,g,role,intern){
-const t=role.replace("AI / ML","machine learning").replace("Cloud / DevOps","DevOps")+(intern?" intern":"");
-const out=[];
-if(official[name])out.push(link(official[name](t),name==="ISRO"?"Official notifications":"Openings on "+name+" site"));
-if(g==="gov")out.push(link(find(name+" "+(intern?"internship":"recruitment")+" notification 2027"),"Search notifications"));
-else out.push(link("https://www.linkedin.com/jobs/search/?location=India"+(intern?"&f_JT=I":"")+"&keywords="+E(name+" "+t),"Openings on LinkedIn"));
-return out}
-function internButton(name,g,role){
-const a=openings(name,g,role,true);
-const b=g==="gov"?a[a.length-1]:a[0];
-b.textContent="Internships";b.className="intern";return b}
+const short={sw:"software",ai:"machine learning",gen:"AI",res:"research",cv:"computer vision",data:"data",drone:"drone",robo:"robotics",vlsi:"VLSI",emb:"embedded",elec:"electronics",net:"network",cyber:"security",cloud:"cloud"};
+const jobsPage={TCS:"https://www.tcs.com/careers/india",Infosys:"https://career.infosys.com/",Zoho:"https://www.zoho.com/careers/"};
+const internPage={TCS:"https://www.tcs.com/careers/india/internship",Infosys:"https://www.infosys.com/careers/internships.html"};
+const site=u=>"https://"+(!u.startsWith("www.")&&!u.startsWith("amazon")&&u.split("/")[0].split(".").length<3?"www.":"")+u;
+const linkedin=(name,k,intern)=>"https://www.linkedin.com/jobs/search/?location=India"+(intern?"&f_JT=I":"")+"&keywords="+E((name+" "+(short[k]||"")).trim());
+function openings(name,g,url,k){
+const main=official[name]?link(official[name](short[k]||""),name==="ISRO"?"Official notifications":"Openings on "+name+" site"):link(jobsPage[name]||site(url),"Official careers page");
+return [main,link(linkedin(name,k,false),"Search on LinkedIn")]}
+function internButton(name,g,url,k){
+let u=internPage[name];
+if(!u&&official[name]&&g!=="gov")u=official[name](((short[k]||"")+" intern").trim());
+if(!u)u=g==="gov"?find(name+" internship notification 2027"):linkedin(name,k,true);
+const b=link(u,"Internships");b.className="intern";return b}
 function draw(){
 const q=$("q").value.trim().toLowerCase(),size=$("size").value;
 $("nav").replaceChildren(...[["",["All roles"]],...Object.entries(R)].map(([k,v])=>{const b=el("button",v[0]);b.setAttribute("aria-pressed",k===role);b.onclick=()=>{role=k;$("q").value="";draw()};return b}));
@@ -145,7 +147,8 @@ s.setAttribute("aria-label","Save "+name);s.setAttribute("aria-pressed",saved.in
 s.onclick=()=>{saved=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name];try{localStorage.setItem("saved",JSON.stringify(saved))}catch(e){}draw()};
 top.append(el("h3",name),s);
 const roles=role||q?m.map(r=>R[r][0]):m.slice(0,3).map(r=>R[r][0]);
-c.append(top,el("p",G[g]+": "+roles.join(", ")+(m.length>roles.length?" and "+(m.length-roles.length)+" more":"")),...openings(name,g,R[m[0]][0],false),internButton(name,g,R[m[0]][0]));
+const k=role||(q&&!name.toLowerCase().includes(q)?m[0]:"");
+c.append(top,el("p",G[g]+": "+roles.join(", ")+(m.length>roles.length?" and "+(m.length-roles.length)+" more":"")),...openings(name,g,url,k),internButton(name,g,url,k));
 cards.push(c)}
 $("head").textContent=(role?R[role][0]:"All roles")+": "+cards.length+" companies";
 if(!cards.length)cards.push(el("p",only?"No saved companies match. Tap ☆ on a company to save it.":"No company matches. Try a shorter job name."));
